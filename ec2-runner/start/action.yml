@@ -32,7 +32,7 @@ runs:
   using: composite
   steps:
     - name: Configure AWS Credentials
-      uses: aws-actions/configure-aws-credentials@v1
+      uses: aws-actions/configure-aws-credentials@67fbcbb121271f7775d2e7715933280b06314838 # v1.7.0
       with:
         aws-access-key-id: ${{ inputs.aws-access-key-id }}
         aws-secret-access-key: ${{ inputs.aws-secret-access-key }}
@@ -40,7 +40,7 @@ runs:
 
     - name: Run EC2 Start
       id: start-ec2-runner
-      uses: rogisolorzano/github-runner-ec2-start@v1.2
+      uses: rogisolorzano/github-runner-ec2-start@640839c3f2de523d704743a427476c417eb9d841 # v1.2
       with:
         github-token: ${{ inputs.github-access-token }}
         runner-directory: /home/ubuntu/actions-runner

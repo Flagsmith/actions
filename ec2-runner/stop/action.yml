@@ -33,14 +33,14 @@ runs:
   using: composite
   steps:
     - name: Configure AWS Credentials
-      uses: aws-actions/configure-aws-credentials@v1
+      uses: aws-actions/configure-aws-credentials@67fbcbb121271f7775d2e7715933280b06314838 # v1.7.0
       with:
         aws-access-key-id: ${{ inputs.aws-access-key-id }}
         aws-secret-access-key: ${{ inputs.aws-secret-access-key }}
         aws-region: ${{ inputs.aws-region }}
 
     - name: Run EC2 Stop
-      uses: rogisolorzano/github-runner-ec2-stop@v1
+      uses: rogisolorzano/github-runner-ec2-stop@c7296980c7a33d1ac7a6f968887a66b35c6627ba # v1
       with:
         github-token: ${{ inputs.github-access-token }}
         runner-label: ${{ inputs.runner-label }}

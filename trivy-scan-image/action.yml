@@ -48,7 +48,7 @@ runs:
 
   steps:
     - name: Checkout trivy.yaml
-      uses: actions/checkout@v4
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       with:
         sparse-checkout: |
           trivy.yaml
@@ -71,7 +71,7 @@ runs:
         TRIVY_JAVA_DB_REPOSITORY: ${{ inputs.trivy-java-db-repository }}
 
     - name: Upload Trivy scan results to GitHub Security tab
-      uses: github/codeql-action/upload-sarif@v3
+      uses: github/codeql-action/upload-sarif@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3.39.5
       if: success() || failure()
       with:
         category: ${{ inputs.category }}
@@ -80,7 +80,7 @@ runs:
     - name: Upload Trivy scan results as an artifact
       id: upload-artifact
       if: success() || failure()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
       with:
         name: ${{ inputs.artifact-name }}
         path: trivy-results.sarif
